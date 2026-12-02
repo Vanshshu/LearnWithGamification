@@ -1,0 +1,14 @@
+# Roadmap
+- [x] Top pill navbar (screenshot style) + dark mode toggle
+- [x] More quizzes: 10 new maths quizzes (Intermediate/Advanced), level filter
+- [x] Matiks-style maths games: duel vs bot + speed sprint
+- [ ] Extra Intermediate/Advanced quizzes for Science, English, Computer, GK
+- [ ] Multilingual (12 languages)
+  - [ ] Complete 10 additional locale resources and test app flows in all requested languages (new request)
+  - [x] i18n core, language selector (nav + login pages), Urdu RTL, regional fonts, saved per device + profile
+  - [x] English master strings + Hindi translation
+  - [x] Database translation cache + AI tutor answers in chosen language
+  - [x] Nav, shared components, games, AI tutor page translated
+  - [ ] Generate 10 remaining language files (`bun scripts/translate-locales.ts`) — blocked: AI credits
+  - [ ] Switch remaining pages to translation keys: landing, login/signup/reset, dashboard, subjects, topic, lesson, quizzes, quiz/result, progress, achievements, challenges, suggestions, notifications, profile, settings, admin
+  - [ ] Browser test in every language
