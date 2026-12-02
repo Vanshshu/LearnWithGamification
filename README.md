@@ -1,1132 +1,226 @@
-# Learnwithgame
+# Gamified Learning Platform For Rural Education
+
+An AI-powered, gamified learning platform designed to make education more accessible, engaging and personalized for students, particularly learners from rural areas.
 
-Build a complete full-stack web application named:
+## Live Demo
 
-"Gamified Learning Platform For Rural Education"
+[Explore the Application](https://learnwithgamification.shuklavansh13.workers.dev/)
 
-This is a final-year major project designed to provide accessible, engaging and personalized self-learning for students, especially learners from rural areas.
+## Project Overview
 
-IMPORTANT PROJECT RULES:
+The Gamified Learning Platform For Rural Education is a final-year engineering project that combines artificial intelligence, gamification and personalized learning within a web-based educational platform.
 
-1. The exact project name is:
+The platform encourages independent learning through interactive lessons, quizzes, educational games, AI-assisted tutoring and progress tracking.
 
-   Gamified Learning Platform For Rural Education
+## Problem Statement
 
-2. Do NOT use the name NurtureX anywhere.
+Students in rural areas often face educational challenges such as:
 
-3. There is NO Teacher role.
+- Limited access to personalized learning resources.
+- Lack of immediate academic feedback.
+- Low engagement with traditional learning methods.
+- Limited access to individual academic guidance.
+- Differences in learning speed and understanding.
 
-4. There is NO Parent role.
+## Proposed Solution
 
-5. The main user is a Student/Learner who uses the platform independently.
+The platform provides a centralized learning environment where students can study educational content, attempt quizzes, receive AI-assisted explanations and track their learning progress.
 
-6. There is an Admin role only for managing educational content and the platform.
+Gamification encourages consistent participation through rewards, achievements and challenges.
 
-7. Do not create separate teacher or parent dashboards.
+## Key Features
 
-8. Build the application as a real functional full-stack application, not just a static UI.
+- Student registration and authentication
+- Interactive student dashboard
+- Subject and topic-based learning
+- AI-powered tutor using Google Gemini
+- Quiz-based assessments
+- Educational games
+- Learning progress tracking
+- Gamification and achievements
+- Personalized learning recommendations
+- Challenges and notifications
+- Separate admin dashboard
+- Role-based access control
 
-9. Keep the architecture modular so a mobile application can use the same backend APIs in the future.
+## Technology Stack
 
-CORE IDEA:
+| Technology | Purpose |
+|---|---|
+| React | Frontend development |
+| TypeScript | Application development |
+| TanStack Start | Full-stack application framework |
+| Tailwind CSS | User interface styling |
+| Vite | Development and build tooling |
+| Supabase | Database and authentication |
+| PostgreSQL | Relational database |
+| Drizzle ORM | Database tooling |
+| Google Gemini API | AI-powered educational assistance |
+| Bun | Package management and development |
+| Cloudflare Workers | Application deployment |
+| GitHub | Version control |
 
-The learner signs up, logs in, selects a subject and topic, learns through interactive content, attempts quizzes, receives instant feedback, and the system analyzes performance.
+## System Architecture
 
-Based on the learner's performance, the system should adapt the difficulty of future content:
+```mermaid
+flowchart TD
+    A[Student / Admin] --> B[React User Interface]
+    B --> C[TanStack Start Application]
+    C --> D[Supabase Authentication]
+    C --> E[PostgreSQL Database]
+    C --> F[Google Gemini API]
+    G[Cloudflare Workers] --> C
+```
 
-- Below 50%: reinforcement / easier content
+## Student Module
 
-- 50–69%: additional practice
+The student module is designed to support independent learning through:
 
-- 70–89%: maintain current difficulty
+- Personalized dashboard
+- Subjects and topics
+- Learning materials
+- AI tutor
+- Quizzes and educational games
+- Progress visualization
+- Achievements and rewards
+- Learning recommendations
+- Profile management
 
-- 90% or above: increase difficulty
+## Admin Module
 
-These thresholds must be configurable in the backend rather than hardcoded throughout the frontend.
+The admin module provides a separate interface for educational content and platform management.
 
-The system should support three difficulty levels:
+- Subject and topic management
+- Learning objective management
+- Educational content management
+- Quiz and question management
+- Badge and challenge management
+- AI-generated content management
+- Learner analytics
 
-BEGINNER
+The platform has two user roles: Student and Admin. It does not include separate teacher or parent modules.
 
-INTERMEDIATE
+## Adaptive Learning Approach
 
-ADVANCED
+The proposed adaptive learning model uses student performance to determine suitable learning activities.
 
-The content can come from:
+| Quiz Performance | Recommended Action |
+|---|---|
+| Below 50% | Reinforcement and easier learning material |
+| 50–69% | Additional practice |
+| 70–89% | Maintain current difficulty |
+| 90% and above | Progress to higher difficulty |
 
-1. Admin-created/uploaded educational content
+## Gamification
 
-2. AI-generated educational content
+The gamification approach is designed to improve student motivation through:
 
-AI-generated content must always be generated within the selected subject, topic and learning objective. AI must NOT invent the overall syllabus.
-
-==================================================
-
-TECHNOLOGY
-
-==================================================
-
-Use a modern production-ready stack supported by Lovable.
-
-Frontend:
-
-- React
-
-- TypeScript
-
-- Tailwind CSS
-
-- Responsive design
-
-- Modern component architecture
-
-Backend:
-
-- Use Lovable's backend capabilities
-
-- Supabase/PostgreSQL for database and authentication if appropriate
-
-- Server-side functions/edge functions for secure AI API calls
-
-Authentication:
-
-- Email/password signup
-
-- Login
-
-- Logout
-
-- Forgot password
-
-- Protected routes
-
-- Role-based access
-
-- Secure session handling
-
-AI:
-
-Create an AI service abstraction so the AI provider can be changed later.
-
-Never expose an AI API key in frontend code.
-
-AI functions should include:
-
-- generateLesson()
-
-- generateExplanation()
-
-- generateExamples()
-
-- generateQuiz()
-
-- generateHint()
-
-- generateSummary()
-
-- generateRevisionContent()
-
-- generateRecommendation()
-
-AI output should use structured JSON wherever possible and validate the returned data before storing/displaying it.
-
-==================================================
-
-USER FLOW
-
-==================================================
-
-Landing Page
-
-      ↓
-
-Sign Up / Login
-
-      ↓
-
-Student Dashboard
-
-      ↓
-
-Select Subject
-
-      ↓
-
-Select Topic
-
-      ↓
-
-AI Recommendation / Learning Content
-
-      ↓
-
-Learn
-
-      ↓
-
-Practice / Quiz
-
-      ↓
-
-Instant Feedback
-
-      ↓
-
-Performance Analysis
-
-      ↓
-
-Adaptive Difficulty
-
-      ↓
-
-Personalized Next Content
-
-      ↓
-
-XP / Coins / Badges / Levels / Streak
-
-      ↓
-
-Progress Dashboard
-
-      ↓
-
-Continue Learning
-
-==================================================
-
-STUDENT FEATURES
-
-==================================================
-
-Create these main student modules:
-
-1. Dashboard
-
-2. Subjects
-
-3. Topics
-
-4. Learning Content
-
-5. AI Tutor
-
-6. Quiz
-
-7. Adaptive Learning
-
-8. Progress Tracking
-
-9. Gamification
-
-10. Achievements
-
-11. Challenges
-
-12. Recommendations
-
-13. Notifications
-
-14. Profile
-
-15. Settings
-
-==================================================
-
-DASHBOARD
-
-==================================================
-
-Create a modern student dashboard containing:
-
-- Welcome message
-
-- Current level
-
-- XP
-
+- Experience points (XP)
 - Coins
-
-- Current streak
-
-- Progress percentage
-
-- Continue Learning card
-
-- Recommended Topic
-
-- Recent Quiz Results
-
-- Recent Achievements
-
-- Daily Challenge
-
-- Subject progress
-
-- Learning statistics
-
-The dashboard should be visually engaging but not overloaded.
-
-Use cards, progress bars, charts and achievement indicators.
-
-==================================================
-
-SUBJECTS
-
-==================================================
-
-Create a subject browsing system.
-
-Example subjects:
-
-- Mathematics
-
-- Science
-
-- English
-
-- Computer Science
-
-- General Knowledge
-
-The admin must be able to add/edit/delete subjects.
-
-Each subject contains topics.
-
-Example:
-
-Mathematics
-
- ├── Number System
-
- ├── Algebra
-
- ├── Geometry
-
- ├── Percentage
-
- └── Probability
-
-Do not hardcode this structure permanently. Store it in the database.
-
-==================================================
-
-TOPICS
-
-==================================================
-
-Each topic should contain:
-
-- Title
-
-- Description
-
-- Subject
-
-- Learning objectives
-
-- Difficulty
-
-- Estimated learning time
-
-- Prerequisites
-
-- Status
-
-A topic should be linked to learning content and quizzes.
-
-==================================================
-
-LEARNING CONTENT
-
-==================================================
-
-Learning content should support:
-
-- Explanation
-
-- Examples
-
-- Key concepts
-
-- Important points
-
-- Images where applicable
-
-- Interactive elements
-
-- Practice questions
-
-- Summary
-
-- Revision material
-
-Show content in small understandable sections rather than huge paragraphs.
-
-Add:
-
-Previous
-
-Next
-
-Mark as Complete
-
-Ask AI Tutor
-
-Practice Topic
-
-==================================================
-
-AI CONTENT ENGINE
-
-==================================================
-
-Build an AI Content Engine.
-
-When a student selects:
-
-Subject
-
-+
-
-Topic
-
-+
-
-Difficulty
-
-+
-
-Learning objective
-
-the AI can generate appropriate educational content.
-
-The AI-generated lesson should contain:
-
-- Title
-
-- Introduction
-
-- Explanation
-
-- Examples
-
-- Key points
-
-- Practice questions
-
-- Summary
-
-- Difficulty
-
-- Estimated time
-
-AI content must be generated according to the selected learning objective.
-
-Do not allow arbitrary AI-generated syllabus creation.
-
-Store generated content when appropriate so it can be reused.
-
-==================================================
-
-AI TUTOR
-
-==================================================
-
-Create an AI Tutor interface.
-
-The student can ask questions related to the current topic.
-
-The AI Tutor should:
-
-- Explain concepts simply
-
-- Give examples
-
-- Provide hints
-
-- Explain incorrect answers
-
-- Generate additional practice
-
-- Summarize the topic
-
-- Help with revision
-
-The AI Tutor should remain within the educational context of the selected subject/topic whenever possible.
-
-==================================================
-
-QUIZ SYSTEM
-
-==================================================
-
-Create a complete quiz system.
-
-Question types:
-
-- Multiple Choice
-
-- True/False
-
-- Short Answer
-
-Each quiz should have:
-
-- Subject
-
-- Topic
-
-- Difficulty
-
-- Questions
-
-- Time limit
-
-- Passing score
-
-After submission show:
-
-- Score
-
-- Correct answers
-
-- Incorrect answers
-
-- Explanation
-
-- Accuracy
-
-- Time taken
-
-- Topic performance
-
-- Recommended next action
-
-Do not reveal answers before submission.
-
-==================================================
-
-ADAPTIVE LEARNING ENGINE
-
-==================================================
-
-Create an adaptive learning system.
-
-Analyze:
-
-- Quiz score
-
-- Accuracy
-
-- Recent performance
-
-- Number of attempts
-
-- Topic mastery
-
-- Time spent
-
-- Incorrect question categories
-
-Difficulty rules:
-
-< 50%
-
-→ reinforcement and easier material
-
-50–69%
-
-→ additional practice
-
-70–89%
-
-→ maintain difficulty
-
->= 90%
-
-→ increase difficulty
-
-The system should recommend the next lesson/topic based on performance.
-
-Create a reusable adaptiveLearningService.
-
-==================================================
-
-PROGRESS TRACKING
-
-==================================================
-
-Track:
-
-- Lessons completed
-
-- Topics completed
-
-- Quiz scores
-
-- Average accuracy
-
-- Time spent
-
-- Topic mastery
-
-- Current difficulty
-
-- Overall progress
-
-- Streak
-
-- XP earned
-
-Create a progress dashboard with charts.
-
-==================================================
-
-GAMIFICATION
-
-==================================================
-
-Create a complete gamification system.
-
-XP examples:
-
-Complete lesson = +20 XP
-
-Complete quiz = +30 XP
-
-Score 90%+ = +20 bonus XP
-
-Daily login = +10 XP
-
-Complete challenge = +50 XP
-
-The backend must validate and award XP.
-
-The frontend must never directly assign XP.
-
-Create:
-
-- XP
-
-- Coins
-
 - Levels
-
 - Badges
-
 - Achievements
-
-- Streaks
-
+- Learning streaks
 - Daily challenges
 
-Example badges:
+## AI Integration
 
-First Lesson
+Google Gemini provides AI-assisted educational functionality, including concept explanations, learning assistance, practice support and revision guidance.
 
-7 Day Streak
+AI requests are handled through server-side functionality to avoid exposing private API credentials in the frontend.
 
-Quiz Master
+## Database and Security
 
-10 Lessons Completed
+The application uses Supabase and PostgreSQL for persistent data storage.
 
-Perfect Score
+Security mechanisms include:
 
-Fast Learner
+- Supabase Authentication
+- Role-based authorization
+- Row Level Security (RLS)
+- Protected application routes
+- Environment variables for sensitive credentials
+- Server-side AI integration
 
-Create a visually attractive achievement section.
+## Local Installation
 
-==================================================
+### Prerequisites
 
-RECOMMENDATION SYSTEM
+- Git
+- Bun
+- Supabase account
+- Google Gemini API key
 
-==================================================
+### Clone the Repository
 
-Recommend the next learning activity based on:
-
-- Current performance
-
-- Topic mastery
-
-- Difficulty
-
-- Previous attempts
-
-- Completed topics
-
-- Learning history
-
-Examples:
-
-"Revise Fractions"
-
-"Try a beginner Algebra lesson"
-
-"You're ready for Intermediate Geometry"
-
-==================================================
-
-NOTIFICATIONS
-
-==================================================
-
-Create notifications for:
-
-- Achievement unlocked
-
-- New challenge
-
-- Streak reminder
-
-- Recommended lesson
-
-- Quiz result
-
-- Level up
-
-==================================================
-
-ADMIN MODULE
-
-==================================================
-
-Create a separate protected Admin Dashboard.
-
-The Admin can:
-
-- Manage subjects
-
-- Manage topics
-
-- Manage learning objectives
-
-- Create learning content
-
-- Edit learning content
-
-- Upload reference content
-
-- Create quizzes
-
-- Manage questions
-
-- Manage badges
-
-- Manage challenges
-
-- Review AI-generated content
-
-- Approve/reject AI-generated content
-
-- View learner analytics
-
-IMPORTANT:
-
-Admin is NOT a teacher.
-
-Do not create teacher-specific functionality.
-
-==================================================
-
-DATABASE
-
-==================================================
-
-Create a proper normalized database structure.
-
-Core tables/entities should include:
-
-users
-
-profiles
-
-subjects
-
-topics
-
-learning_objectives
-
-learning_contents
-
-quizzes
-
-questions
-
-quiz_attempts
-
-progress
-
-achievements
-
-badges
-
-xp_transactions
-
-streaks
-
-challenges
-
-recommendations
-
-ai_interactions
-
-notifications
-
-Use proper foreign keys and relationships.
-
-Add timestamps.
-
-Use Row Level Security where appropriate.
-
-Students should only be able to access their own private progress, attempts, XP, achievements and profile information.
-
-Public educational content can be readable according to its publication status.
-
-Admin-only operations must be protected.
-
-==================================================
-
-UI / UX
-
-==================================================
-
-Create a modern educational UI.
-
-Design goals:
-
-- Simple
-
-- Clean
-
-- Friendly
-
-- Gamified
-
-- Mobile responsive
-
-- Low-bandwidth friendly
-
-- Easy to understand
-
-- Accessible
-
-Avoid an overly corporate design.
-
-Use:
-
-- Rounded cards
-
-- Progress indicators
-
-- Friendly icons
-
-- Clear typography
-
-- Subject cards
-
-- Achievement cards
-
-- Learning progress visualizations
-
-Use a consistent design system throughout the application.
-
-==================================================
-
-PAGES
-
-==================================================
-
-Create these pages:
-
-PUBLIC:
-
-/
-
-Landing Page
-
-/login
-
-/signup
-
-/forgot-password
-
-STUDENT:
-
-/dashboard
-
-/subjects
-
-/subjects/:id
-
-/topics/:id
-
-/learn/:id
-
-/quiz/:id
-
-/quiz/:id/result
-
-/progress
-
-/achievements
-
-/challenges
-
-/recommendations
-
-/ai-tutor
-
-/notifications
-
-/profile
-
-/settings
-
-ADMIN:
-
-/admin
-
-/admin/subjects
-
-/admin/topics
-
-/admin/objectives
-
-/admin/content
-
-/admin/content/create
-
-/admin/quizzes
-
-/admin/questions
-
-/admin/badges
-
-/admin/challenges
-
-/admin/ai-content
-
-/admin/analytics
-
-==================================================
-
-SECURITY
-
-==================================================
-
-Implement:
-
-- Authentication
-
-- Authorization
-
-- Protected routes
-
-- Role-based access
-
-- Row Level Security
-
-- Secure server-side AI API calls
-
-- Environment variables for secrets
-
-- Input validation
-
-- Error handling
-
-- No API keys in frontend
-
-- No sensitive information in client logs
-
-==================================================
-
-ERROR HANDLING
-
-==================================================
-
-Create proper:
-
-- Loading states
-
-- Empty states
-
-- Error states
-
-- API error handling
-
-- AI failure fallback
-
-- Quiz submission failure handling
-
-- Authentication errors
-
-Do not leave buttons that do nothing.
-
-Every major button should perform a real action or clearly indicate that the functionality is not yet available.
-
-==================================================
-
-LOW-BANDWIDTH CONSIDERATIONS
-
-==================================================
-
-Because the project targets rural education:
-
-- Keep pages lightweight
-
-- Avoid unnecessary animations
-
-- Optimize images
-
-- Lazy load where appropriate
-
-- Minimize API calls
-
-- Cache suitable learning content
-
-- Make the interface responsive on low-end devices
-
-Prepare the architecture for future offline/PWA support, but do not overcomplicate the first version.
-
-==================================================
-
-MULTILINGUAL PREPARATION
-
-==================================================
-
-Prepare the architecture so that English, Hindi and Odia can be added later.
-
-Do not translate the entire application yet.
-
-Keep UI strings organized so localization can be added later.
-
-==================================================
-
-IMPORTANT DEVELOPMENT APPROACH
-
-==================================================
-
-DO NOT attempt to create every feature blindly in one huge implementation.
-
-First:
-
-1. Analyze the complete requirements.
-
-2. Create the application architecture.
-
-3. Create the database schema.
-
-4. Create the navigation and page structure.
-
-5. Implement authentication.
-
-6. Implement student dashboard.
-
-7. Implement subjects and topics.
-
-8. Implement learning content.
-
-9. Implement quiz system.
-
-10. Implement progress tracking.
-
-11. Implement gamification.
-
-12. Implement adaptive learning.
-
-13. Implement AI content generation.
-
-14. Implement AI Tutor.
-
-15. Implement recommendations.
-
-16. Implement notifications.
-
-17. Implement admin dashboard.
-
-18. Implement analytics.
-
-19. Test the complete system.
-
-20. Fix all errors.
-
-21. Verify all important user flows.
-
-For every phase:
-
-- Implement the feature
-
-- Run/build the application
-
-- Check for errors
-
-- Fix errors
-
-- Verify the feature
-
-- Then move to the next phase
-
-Do not break existing functionality while adding new modules.
-
-==================================================
-
-CODE QUALITY
-
-==================================================
-
-Use reusable components.
-
-Avoid duplicated code.
-
-Use clear naming.
-
-Use modular services.
-
-Keep business logic out of UI components whenever possible.
-
-Add comments only where they improve understanding.
-
-Keep the project understandable for a final-year engineering student who will need to explain the architecture and code during a project viva.
-
-==================================================
-
-IMPORTANT
-
-==================================================
-
-Before making major implementation changes, show me a concise implementation plan and proposed database schema.
-
-Do not create Teacher or Parent modules.
-
-Do not rename the project.
-
-The final application name everywhere should be:
-
-Gamified Learning Platform For Rural Education
-
-Start by creating the project architecture, database design and initial application structure.
-
-This project was built with [Lovable](https://lovable.dev).
-
-**Live app**: https://learnwithgame.lovable.app
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/8cb3dada-423a-4e78-b7f2-f926e61ecd37).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+```bash
+git clone https://github.com/Vanshshu/LearnWithGamification.git
+cd LearnWithGamification
 ```
+
+### Install Dependencies
+
+```bash
+bun install
+```
+
+### Configure Environment Variables
+
+Create a `.env` file in the project root.
+
+```env
+SUPABASE_PROJECT_ID=your_project_id
+SUPABASE_URL=your_supabase_url
+SUPABASE_PUBLISHABLE_KEY=your_anon_key
+
+VITE_SUPABASE_PROJECT_ID=your_project_id
+VITE_SUPABASE_URL=your_supabase_url
+VITE_SUPABASE_PUBLISHABLE_KEY=your_anon_key
+
+SUPABASE_SERVICE_ROLE_KEY=your_service_role_key
+GEMINI_API_KEY=your_gemini_api_key
+```
+
+Apply the database migration files available in the `supabase/migrations` and `drizzle/migrations` directories to configure the database.
+
+Never commit the `.env` file or private API credentials to GitHub.
+
+### Run the Application
+
+```bash
+bun run dev
+```
+
+### Build the Application
+
+```bash
+bun run build
+```
+
+## Deployment
+
+The application is deployed using Cloudflare Workers, with Supabase providing cloud-based database and authentication services.
+
+**Live Application:** https://learnwithgamification.shuklavansh13.workers.dev/
+
+## Future Scope
+
+- Expanded regional language support
+- Offline learning and Progressive Web App support
+- Mobile application development
+- Advanced adaptive learning algorithms
+- Improved accessibility for low-bandwidth environments
+- Advanced student performance analytics
+- Evaluation of learning outcomes through academic research
+
+## Project Status
+
+Deployed academic prototype developed for final-year project demonstration and research. Further functionality, security and performance evaluation is ongoing.
+
+## Development Acknowledgement
+
+The initial application was developed using Lovable, followed by configuration, customization, database integration, AI integration and cloud deployment.
+
+## Academic Purpose
+
+This project explores the application of artificial intelligence, gamification and personalized learning to improve digital education accessibility and student engagement in rural communities.
